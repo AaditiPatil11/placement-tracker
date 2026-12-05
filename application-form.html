@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Application')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+  <div class="card form-card form-wide">
+    <h1 th:text="${editing} ? 'Edit application' : 'Track a job application'"></h1>
+    <p class="muted" th:if="${editing && jobApp.campus}">Campus application — the placement cell updates its status. You can add notes.</p>
+    <form th:action="${editing} ? @{/applications/{id}(id=${jobApp.id})} : @{/applications}" th:object="${jobApp}" method="post">
+      <label>Company</label>
+      <input th:field="*{company}" th:readonly="${editing && jobApp.campus}">
+      <div class="err" th:if="${#fields.hasErrors('company')}" th:errors="*{company}"></div>
+      <label>Position</label>
+      <input th:field="*{position}" th:readonly="${editing && jobApp.campus}">
+      <div class="err" th:if="${#fields.hasErrors('position')}" th:errors="*{position}"></div>
+      <div class="row" th:unless="${editing && jobApp.campus}">
+        <div><label>Status</label>
+          <select th:field="*{status}">
+            <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}"></option>
+          </select></div>
+        <div><label>Date</label><input type="date" th:field="*{appliedOn}"></div>
+      </div>
+      <label>Notes</label>
+      <textarea rows="4" th:field="*{notes}" placeholder="Interview dates, contacts, links…"></textarea>
+      <p class="actions"><button class="btn" type="submit">Save</button>
+        <a class="btn ghost" th:href="@{/applications}">Cancel</a></p>
+    </form>
+  </div>
+</div>
+</body>
+</html>

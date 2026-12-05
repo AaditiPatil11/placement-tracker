@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Applicants')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+  <h1>Applicants — <span th:text="${drive.company} + ' · ' + ${drive.jobTitle}"></span></h1>
+  <div th:replace="~{fragments :: flash}"></div>
+  <p><a th:href="@{/admin/drives}">← Back to drives</a></p>
+  <div class="card table-wrap">
+    <table>
+      <tr><th>Student</th><th>Email</th><th>Branch</th><th>CGPA</th><th>Applied</th><th>Status</th></tr>
+      <tr th:each="a : ${applications}">
+        <td th:text="${a.user.fullName}"></td><td th:text="${a.user.email}"></td>
+        <td th:text="${a.user.branch}"></td><td th:text="${a.user.cgpa}"></td>
+        <td th:text="${a.appliedOn}"></td>
+        <td>
+          <form th:action="@{/admin/applications/{id}/status(id=${a.id})}" method="post" class="actions">
+            <select name="status" style="width:auto">
+              <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}" th:selected="${s == a.status}"></option>
+            </select>
+            <button class="btn sm" type="submit">Update</button>
+          </form>
+        </td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(applications)}"><td colspan="6" class="muted">No applicants yet.</td></tr>
+    </table>
+  </div>
+</div>
+</body>
+</html>

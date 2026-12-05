@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Admin Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+  <h1>Placement cell dashboard</h1>
+  <div th:replace="~{fragments :: flash}"></div>
+  <div class="grid">
+    <div class="stat" th:each="s : ${stats}"><b th:text="${s.value}">0</b><span th:text="${s.key}"></span></div>
+  </div>
+  <div class="card" style="margin-top:1.2rem">
+    <h3 style="margin-top:0">Applications by status</h3>
+    <div class="grid">
+      <div class="stat" th:each="s : ${breakdown}"><b th:text="${s.value}">0</b><span th:text="${s.key}"></span></div>
+    </div>
+  </div>
+  <div class="card table-wrap">
+    <div class="actions"><h3 style="margin:0;margin-right:auto">Latest applications</h3>
+      <a class="btn sm" th:href="@{/admin/drives/new}">+ Post a drive</a></div>
+    <table>
+      <tr><th>Student</th><th>Company</th><th>Position</th><th>Status</th><th>Date</th></tr>
+      <tr th:each="a : ${recent}">
+        <td th:text="${a.user.fullName}"></td><td th:text="${a.company}"></td><td th:text="${a.position}"></td>
+        <td><span class="badge" th:classappend="'badge-' + ${a.status.name().toLowerCase()}" th:text="${a.status.label}"></span></td>
+        <td th:text="${a.appliedOn}"></td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(recent)}"><td colspan="5" class="muted">No applications yet.</td></tr>
+    </table>
+  </div>
+</div>
+</body>
+</html>

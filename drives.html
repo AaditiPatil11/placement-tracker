@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Manage Drives')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+  <div class="actions"><h1 style="margin-right:auto">Placement drives</h1>
+    <a class="btn" th:href="@{/admin/drives/new}">+ Post a drive</a></div>
+  <div th:replace="~{fragments :: flash}"></div>
+  <div class="card table-wrap">
+    <table>
+      <tr><th>Company</th><th>Role</th><th>LPA</th><th>Min CGPA</th><th>Branches</th><th>Deadline</th><th>Applicants</th><th>State</th><th></th></tr>
+      <tr th:each="d : ${drives}">
+        <td th:text="${d.company}"></td><td th:text="${d.jobTitle}"></td>
+        <td th:text="${d.packageLpa}"></td><td th:text="${d.minCgpa}"></td>
+        <td th:text="${d.eligibleBranches}"></td><td th:text="${d.deadline}"></td>
+        <td><a th:href="@{/admin/drives/{id}/applicants(id=${d.id})}" th:text="${counts.get(d.id)}"></a></td>
+        <td><span class="badge" th:classappend="${d.open} ? 'badge-offered'" th:text="${d.open} ? 'Open' : 'Closed'"></span></td>
+        <td class="actions">
+          <a class="btn ghost sm" th:href="@{/admin/drives/{id}/edit(id=${d.id})}">Edit</a>
+          <form th:action="@{/admin/drives/{id}/toggle(id=${d.id})}" method="post">
+            <button class="btn ghost sm" type="submit" th:text="${d.active} ? 'Close' : 'Reopen'"></button>
+          </form>
+        </td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(drives)}"><td colspan="9" class="muted">No drives yet.</td></tr>
+    </table>
+  </div>
+</div>
+</body>
+</html>

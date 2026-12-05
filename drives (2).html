@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Campus Drives')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+  <h1>Campus recruitment drives</h1>
+  <div th:replace="~{fragments :: flash}"></div>
+  <div class="card drive" th:each="d : ${drives}">
+    <div class="actions">
+      <div style="margin-right:auto">
+        <h3><span th:text="${d.company}"></span> <span class="badge badge-campus">Campus</span></h3>
+        <div th:text="${d.jobTitle} + ' · ' + ${d.location}"></div>
+      </div>
+      <form th:if="${appliedIds.contains(d.id)}"><button class="btn sm" disabled>✓ Applied</button></form>
+      <span th:if="${!appliedIds.contains(d.id) && !d.open}" class="badge">Closed</span>
+      <span th:if="${!appliedIds.contains(d.id) && d.open && !d.eligibleFor(me)}" class="badge badge-rejected">Not eligible</span>
+      <form th:if="${!appliedIds.contains(d.id) && d.open && d.eligibleFor(me)}" th:action="@{/drives/{id}/apply(id=${d.id})}" method="post">
+        <button class="btn" type="submit">Apply</button>
+      </form>
+    </div>
+    <p th:text="${d.description}"></p>
+    <div class="muted">
+      <span th:text="'Package: ' + ${d.packageLpa} + ' LPA'"></span> ·
+      <span th:text="'Min CGPA: ' + ${d.minCgpa}"></span> ·
+      <span th:text="'Branches: ' + ${d.eligibleBranches}"></span> ·
+      <span th:text="'Deadline: ' + ${d.deadline}"></span>
+    </div>
+  </div>
+  <p class="muted" th:if="${#lists.isEmpty(drives)}">No drives posted yet.</p>
+</div>
+</body>
+</html>

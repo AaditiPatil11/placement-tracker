@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Home')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container hero">
+  <h1>Campus Placement &amp; Job Application Tracker</h1>
+  <p>Browse campus recruitment drives, apply in one click, and track every job application — on campus or off — from wishlist to offer.</p>
+  <a class="btn" th:href="@{/register}">Get started</a>
+  <a class="btn ghost" th:href="@{/login}">Login</a>
+</div>
+</body>
+</html>

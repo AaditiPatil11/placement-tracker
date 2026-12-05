@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title} + ' · PlaceTrack'">PlaceTrack</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav th:fragment="nav" class="nav">
+  <a class="brand" th:href="@{/}">🎓 PlaceTrack</a>
+  <span sec:authorize="!isAuthenticated()"><a th:href="@{/login}">Login</a></span>
+  <span sec:authorize="!isAuthenticated()"><a class="btn sm" th:href="@{/register}">Register</a></span>
+  <a sec:authorize="isAuthenticated()" th:href="@{/dashboard}">Dashboard</a>
+  <a sec:authorize="hasRole('STUDENT')" th:href="@{/drives}">Campus Drives</a>
+  <a sec:authorize="hasRole('STUDENT')" th:href="@{/applications}">My Applications</a>
+  <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/drives}">Manage Drives</a>
+  <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/students}">Students</a>
+  <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+    <button class="btn ghost sm" type="submit">Logout (<span sec:authentication="name"></span>)</button>
+  </form>
+</nav>
+<div th:fragment="flash">
+  <div class="flash ok" th:if="${msg}" th:text="${msg}"></div>
+  <div class="flash bad" th:if="${error}" th:text="${error}"></div>
+</div>
+</body>
+</html>

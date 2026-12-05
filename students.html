@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Students')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+  <h1>Registered students</h1>
+  <div class="card table-wrap">
+    <table>
+      <tr><th>Name</th><th>Email</th><th>Branch</th><th>CGPA</th><th>Batch</th><th>Applications</th></tr>
+      <tr th:each="u : ${students}">
+        <td th:text="${u.fullName}"></td><td th:text="${u.email}"></td><td th:text="${u.branch}"></td>
+        <td th:text="${u.cgpa}"></td><td th:text="${u.graduationYear}"></td><td th:text="${counts.get(u.id)}"></td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(students)}"><td colspan="6" class="muted">No students registered yet.</td></tr>
+    </table>
+  </div>
+</div>
+</body>
+</html>

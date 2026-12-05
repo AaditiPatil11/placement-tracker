@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Register')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container">
+  <div class="card form-card">
+    <h1>Student registration</h1>
+    <form th:action="@{/register}" th:object="${form}" method="post">
+      <label>Full name</label>
+      <input th:field="*{fullName}">
+      <div class="err" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></div>
+      <label>Email</label>
+      <input type="email" th:field="*{email}">
+      <div class="err" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+      <label>Password</label>
+      <input type="password" th:field="*{password}">
+      <div class="err" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+      <div class="row">
+        <div>
+          <label>Branch</label>
+          <select th:field="*{branch}">
+            <option value="">Select</option>
+            <option th:each="b : ${T(java.util.List).of('CSE','IT','ECE','EEE','MECH','CIVIL','OTHER')}" th:value="${b}" th:text="${b}"></option>
+          </select>
+          <div class="err" th:if="${#fields.hasErrors('branch')}" th:errors="*{branch}"></div>
+        </div>
+        <div>
+          <label>CGPA (0-10)</label>
+          <input type="number" step="0.01" th:field="*{cgpa}">
+          <div class="err" th:if="${#fields.hasErrors('cgpa')}" th:errors="*{cgpa}"></div>
+        </div>
+      </div>
+      <label>Graduation year</label>
+      <input type="number" th:field="*{graduationYear}">
+      <div class="err" th:if="${#fields.hasErrors('graduationYear')}" th:errors="*{graduationYear}"></div>
+      <p><button class="btn" type="submit">Create account</button></p>
+    </form>
+  </div>
+</div>
+</body>
+</html>
